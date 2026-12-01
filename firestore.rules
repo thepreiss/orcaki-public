@@ -1,0 +1,96 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Funções de auxílio
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isUserDocOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function getUserData() {
+      let path = /databases/$(database)/documents/users/$(request.auth.uid);
+      return exists(path) ? get(path).data : null;
+    }
+
+    function isTenantMember(tenantId) {
+      let userData = getUserData();
+      return userData != null && 'tenantId' in userData && userData.tenantId == tenantId;
+    }
+
+    function isTenantAdmin(tenantId) {
+      let userData = getUserData();
+      return userData != null && 
+             'tenantId' in userData && userData.tenantId == tenantId && 
+             'role' in userData && userData.role == 'admin';
+    }
+
+    // 2. Regras por Coleção
+    
+    // USERS: O próprio usuário pode ler e escrever no seu perfil
+    // Membros do mesmo tenant podem ler uns aos outros. Admins podem alterar roles e remover.
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (
+        isUserDocOwner(userId) || 
+        (getUserData() != null && getUserData().tenantId != null && getUserData().tenantId == resource.data.tenantId)
+      );
+      allow create: if isAuthenticated() && isUserDocOwner(userId);
+      allow update: if isAuthenticated() && (
+        isUserDocOwner(userId) ||
+        (isTenantAdmin(resource.data.tenantId) && (request.resource.data.tenantId == resource.data.tenantId || request.resource.data.tenantId == null))
+      );
+      allow delete: if isAuthenticated() && isUserDocOwner(userId);
+    }
+
+    // INVITES: Para o sistema de "Código Único da Empresa"
+    match /invites/{inviteCode} {
+      allow get: if isAuthenticated(); // Qualquer um logado pode pegar 1 convite sabendo o código
+      allow list: if false; // Ninguém pode listar todos os convites
+      allow create, update, delete: if isAuthenticated() && isTenantAdmin(request.resource.data.tenantId);
+    }
+
+    // TENANTS: Regras de acesso à empresa
+    match /tenants/{tenantId} {
+      // Permite criação se o usuário estiver logado e ainda não estiver associado a nenhuma empresa (onboarding)
+      allow create: if isAuthenticated() && (
+        getUserData() == null || 
+        !('tenantId' in getUserData()) || 
+        getUserData().tenantId == null
+      );
+      
+      allow get: if isAuthenticated(); // Necessário para ler dados da empresa via código
+      allow list: if isAuthenticated() && isTenantMember(tenantId);
+      allow update: if isAuthenticated() && isTenantAdmin(tenantId);
+      allow delete: if false;
+      // Regras que antes estavam incorretamente aninhadas, agora removidas daqui.
+    }
+
+    // Regras para coleções raiz de dados das empresas
+    match /clients/{docId} {
+      allow create: if isAuthenticated() && isTenantMember(request.resource.data.tenantId);
+      allow read, delete: if isAuthenticated() && isTenantMember(resource.data.tenantId);
+      allow update: if isAuthenticated() && isTenantMember(resource.data.tenantId) && request.resource.data.tenantId == resource.data.tenantId;
+    }
+
+    match /catalog/{docId} {
+      allow create: if isAuthenticated() && isTenantMember(request.resource.data.tenantId);
+      allow read, delete: if isAuthenticated() && isTenantMember(resource.data.tenantId);
+      allow update: if isAuthenticated() && isTenantMember(resource.data.tenantId) && request.resource.data.tenantId == resource.data.tenantId;
+    }
+
+    match /budgets/{docId} {
+      allow create: if isAuthenticated() && isTenantMember(request.resource.data.tenantId);
+      allow read, delete: if isAuthenticated() && isTenantMember(resource.data.tenantId);
+      allow update: if isAuthenticated() && isTenantMember(resource.data.tenantId) && request.resource.data.tenantId == resource.data.tenantId;
+    }
+
+    match /transactions/{docId} {
+      allow create: if isAuthenticated() && isTenantMember(request.resource.data.tenantId);
+      allow read, delete: if isAuthenticated() && isTenantMember(resource.data.tenantId);
+      allow update: if isAuthenticated() && isTenantMember(resource.data.tenantId) && request.resource.data.tenantId == resource.data.tenantId;
+    }
+  }
+}

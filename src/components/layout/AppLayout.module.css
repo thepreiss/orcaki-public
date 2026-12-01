@@ -1,0 +1,32 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--clr-bg-base);
+}
+
+.mainWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.mainContent {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-6);
+  max-width: 1440px; /* max-w-2xl */
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .mainContent {
+    padding: var(--space-4);
+    padding-bottom: 80px; /* Espaço extra para a BottomNav não cobrir conteúdo */
+  }
+}

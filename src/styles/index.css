@@ -1,0 +1,250 @@
+/* ============================================================
+   ORÇAKI — Design Tokens (Dark Mode Premium)
+   ============================================================ */
+
+:root {
+  /* --- CORES: PRIMÁRIA (Azul Índigo) --- */
+  --clr-primary-50:  hsl(224, 70%, 96%);
+  --clr-primary-100: hsl(224, 65%, 90%);
+  --clr-primary-200: hsl(224, 60%, 78%);
+  --clr-primary-300: hsl(224, 58%, 64%);
+  --clr-primary-400: hsl(224, 62%, 52%);
+  --clr-primary-500: hsl(224, 68%, 44%);   
+  --clr-primary-600: hsl(224, 72%, 36%);
+  --clr-primary-700: hsl(224, 76%, 28%);
+  --clr-primary-800: hsl(224, 78%, 20%);
+  --clr-primary-900: hsl(224, 80%, 14%);
+
+  /* --- CORES: ACENTO (Ciano Elétrico) --- */
+  --clr-accent-300: hsl(192, 90%, 72%);
+  --clr-accent-400: hsl(192, 88%, 58%);
+  --clr-accent-500: hsl(192, 85%, 46%);   
+  --clr-accent-600: hsl(192, 80%, 36%);
+
+  /* --- CORES: STATUS --- */
+  --clr-success-300: hsl(152, 60%, 65%);
+  --clr-success-400: hsl(152, 58%, 50%);
+  --clr-success-500: hsl(152, 62%, 40%);
+  --clr-warning-300: hsl(38, 95%, 70%);
+  --clr-warning-400: hsl(38, 92%, 58%);
+  --clr-warning-500: hsl(38, 88%, 46%);
+  --clr-danger-300: hsl(4, 80%, 68%);
+  --clr-danger-400: hsl(4, 78%, 58%);
+  --clr-danger-500: hsl(4, 76%, 48%);
+
+  /* --- SUPERFÍCIES (Background) --- */
+  --clr-bg-base:       hsl(226, 28%, 8%);    
+  --clr-bg-elevated-1: hsl(226, 24%, 11%);   
+  --clr-bg-elevated-2: hsl(226, 22%, 14%);   
+  --clr-bg-elevated-3: hsl(226, 20%, 18%);   
+  --clr-bg-elevated-4: hsl(226, 18%, 22%);   
+  --clr-bg-elevated-5: hsl(226, 16%, 28%);   
+
+  /* --- TEXTO --- */
+  --clr-text-primary:   hsl(220, 18%, 93%);
+  --clr-text-secondary: hsl(220, 12%, 70%);
+  --clr-text-muted:     hsl(220, 8%,  48%);
+  --clr-text-disabled:  hsl(220, 6%,  32%);
+  --clr-text-inverse:   hsl(226, 28%, 8%);
+
+  /* --- BORDAS & GLASSMORPHISM --- */
+  --clr-border-subtle:  hsla(220, 15%, 35%, 0.4);
+  --clr-border-default: hsla(220, 15%, 40%, 0.6);
+  --clr-border-strong:  hsla(220, 15%, 55%, 0.8);
+  --clr-border-focus:   hsl(192, 85%, 46%);   
+  --glass-bg:           hsla(226, 22%, 14%, 0.75);
+  --glass-bg-strong:    hsla(226, 22%, 14%, 0.92);
+  --glass-border:       hsla(220, 20%, 50%, 0.2);
+
+  /* --- TIPOGRAFIA --- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-xs:   0.64rem;
+  --text-sm:   0.8rem;
+  --text-base: 1rem;
+  --text-md:   1.125rem;
+  --text-lg:   1.25rem;
+  --text-xl:   1.5625rem;
+  --text-2xl:  1.953rem;
+  --text-3xl:  2.441rem;
+
+  /* --- ESPAÇAMENTO --- */
+  --space-1:  0.25rem;   
+  --space-2:  0.5rem;    
+  --space-3:  0.75rem;   
+  --space-4:  1rem;      
+  --space-5:  1.25rem;   
+  --space-6:  1.5rem;    
+  --space-8:  2rem;      
+  --space-10: 2.5rem;    
+
+  /* --- RAIOS E SOMBRAS --- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-sm:  0 2px 4px hsla(224, 50%, 3%, 0.4), 0 1px 2px hsla(224, 50%, 3%, 0.5);
+  --shadow-md:  0 4px 12px hsla(224, 50%, 3%, 0.5), 0 2px 4px hsla(224, 50%, 3%, 0.4);
+  
+  --shadow-glow-primary: 0 0 0 3px hsla(224, 68%, 44%, 0.35);
+  --shadow-glow-accent:  0 0 0 3px hsla(192, 85%, 46%, 0.35);
+
+  --shadow-input-focus:
+    0 0 0 1px var(--clr-border-focus),
+    0 0 0 3px hsla(192, 85%, 46%, 0.20),
+    inset 0 1px 2px hsla(0, 0%, 0%, 0.3);
+}
+
+/* ============================================================
+   RESET BÁSICO
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--clr-text-primary);
+  background: var(--clr-bg-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--clr-accent-400);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--clr-accent-300);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Utilitários Visuais */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+}
+
+/* Acessibilidade - Focus outline global */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-glow-accent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================================
+   SISTEMA DE TOASTS (Notificações Flutuantes)
+   ============================================================ */
+.toast-container {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 420px;
+  width: calc(100% - var(--space-10));
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--clr-accent-400);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  animation: toast-slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: all 0.2s ease;
+}
+
+.toast-success { border-left-color: var(--clr-success-400); }
+.toast-error { border-left-color: var(--clr-danger-400); }
+.toast-warning { border-left-color: var(--clr-warning-400); }
+.toast-info { border-left-color: var(--clr-accent-400); }
+
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.toast-success .toast-icon { color: var(--clr-success-400); }
+.toast-error .toast-icon { color: var(--clr-danger-400); }
+.toast-warning .toast-icon { color: var(--clr-warning-400); }
+.toast-info .toast-icon { color: var(--clr-accent-400); }
+
+.toast-message {
+  font-size: var(--text-sm);
+  color: var(--clr-text-primary);
+  font-weight: 500;
+  line-height: 1.4;
+  flex-grow: 1;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: var(--clr-text-muted);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  margin-top: 2px;
+}
+
+.toast-close:hover {
+  color: var(--clr-text-primary);
+}
+
+@keyframes toast-slide-in {
+  from {
+    transform: translateY(100%) translateY(var(--space-6));
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
